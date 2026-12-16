@@ -79,6 +79,7 @@
   .head { height: 210px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 14px; box-sizing: border-box; }
   .head .sub { margin: 0; font-size: 40px; line-height: 1.2; }
   .ask-photo { position: absolute; bottom: 100%; right: 10px; width: 144px; height: auto; pointer-events: none; }
+  .admin-wrap { display: flex; justify-content: flex-end; margin: -24px 6px 28px 0; }
 </style>
 </head>
 <body>
@@ -95,6 +96,7 @@
     <button class="primary" type="submit">ask</button>
     <span class="count" id="count">280</span>
   </form>
+  <div class="admin-wrap"><button id="adminBtn">admin</button></div>
 
   <div id="status"></div>
 
@@ -106,9 +108,6 @@
   <div id="adminBar" hidden>admin mode: mark answered or delete from each question</div>
   <ul id="list"></ul>
 
-  <footer>
-    <button id="adminBtn">admin</button>
-  </footer>
 </div>
 
 <script type="module">
