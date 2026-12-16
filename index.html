@@ -88,6 +88,8 @@
   .head .intro { margin: 14px 0 0; max-width: 60%; font-size: 20px; line-height: 1.35; }
   .admin-wrap button { border: none; color: var(--muted); opacity: .6; }
   .text, .head .intro { color: #5a5850; }
+  .admin-wrap button { font-size: 12px; }
+  .count { display: none; }
 </style>
 </head>
 <body>
@@ -103,7 +105,7 @@
     <textarea name="text" rows="2" maxlength="280" placeholder="your question" required></textarea>
     <input name="name" maxlength="40" placeholder="your name" required>
     <button class="primary" type="submit">ask</button>
-    <span class="count" id="count">280</span>
+    
   </form>
   <div class="admin-wrap"><button id="adminBtn">admin</button></div>
 
@@ -286,9 +288,6 @@ listEl.addEventListener("click", async (e) => {
 document.querySelectorAll(".tabs button").forEach((b) =>
   b.addEventListener("click", () => { sort = b.dataset.sort; render(); }));
 
-form.text.addEventListener("input", () => {
-  $("#count").textContent = 280 - form.text.value.length;
-});
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -306,7 +305,6 @@ form.addEventListener("submit", async (e) => {
       createdAt: serverTimestamp()
     });
     form.text.value = "";
-    $("#count").textContent = "280";
     statusEl.textContent = "posted";
   } catch (err) {
     statusEl.textContent = "couldn't post: " + err.message;
